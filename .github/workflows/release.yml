@@ -70,8 +70,8 @@ jobs:
           private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: manifest
-          permission-contents: write
+          permission-actions: write
       - name: Update manifest
         env:
           GH_TOKEN: ${{ steps.dispatch-token.outputs.token }}
-        run: gh api repos/ps2build/manifest/dispatches -f event_type=component-released
+        run: gh api repos/ps2build/manifest/actions/workflows/update.yml/dispatches -f ref=main
